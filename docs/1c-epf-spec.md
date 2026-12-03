@@ -373,7 +373,7 @@ xmlns="http://v8.1c.ru/8.3/xcf/logform"
 |---|---|---|
 | `SpreadsheetDocument` | `.xml` | Табличный документ (MXL в XML) |
 | `DataCompositionSchema` | `.xml` | Схема компоновки данных (СКД), см. [1c-dcs-spec.md](1c-dcs-spec.md) |
-| `HTMLDocument` | `.html` | HTML-документ |
+| `HTMLDocument` | `Template/ru.html` | HTML-документ; `Template.xml` - дескриптор `Help` (язык `ru`) |
 | `TextDocument` | `.txt` | Текстовый документ |
 | `BinaryData` | `.bin` | Двоичные данные |
 | `ActiveDocument` | `.xml` | Активный документ |
