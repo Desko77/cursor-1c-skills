@@ -21,6 +21,7 @@ MCP-ресурс `aiedt://guidance` (`resources/read`). Полный контр�
 |--------|-----------|------------|
 | BSL-код, метаданные, формы, запросы, ошибки проекта, отладка, обновление ИБ, юнит-тесты | **ai-edt** (AI-EDT) | скил `ai-edt-tools` + его `references/` |
 | Обычные формы EDT (`Form.oform`) | **ai-edt**: `ordinary_forms` (`operation=help topic=<операция>` - справка без проекта) | `ai-edt-tools/references/ordinary-forms.md` |
+| План заимствования без записи (AI-EDT 1.1+) | **ai-edt**: `extension_workshop operation=preview_borrow` | `ai-edt-tools/references/facades.md` |
 | API платформы: существует ли метод, сигнатура, типы, конструкторы | **bsl-platform-help** (`search`, `info`, `get_member`, `get_members`, `get_constructors`, `get_platform_info`) | скил `1c-platform-docs` |
 | Стиль BSL и строгая типизация | **bsl-platform-help**: `get_coding_guideline` (без параметров), `get_strict_typing_info(topic)` - `topic="topics"` вернет список тем, `search_strict_typing(query)` | в скиле не описаны, параметры здесь |
 | Качество BSL, ревью стиля, стандарты ИТС, документация платформы и конфигураций | **1c-naparnik** (`ask_1c_ai`, `check_1c_code`, `review_1c_code`, `rewrite_1c_code`, `modify_1c_code`, `explain_1c_syntax`, `its_help`, `fetch_its`, `search_1c_documentation`, `onec_help`, `diff_1c_documentation_versions`, `config_help`) | скил `1c-naparnik` |
@@ -95,7 +96,7 @@ EDT. Ниже - по группам.
 | Внешние обработки и отчеты | `external_object_workshop`; файл пришел со стороны и проекта под него нет - `unpack_external_binary` | `1c-epf-build`, `1c-epf-dump`, `1c-erf-*` |
 | Информационные базы | `infobase_admin` - база, привязанная к проекту | `1c-db-create`, `1c-db-load-cf`, `1c-db-dump-xml` (нужна установленная платформа) |
 | Журнал регистрации | файловая база - `infobase_admin operation=read_event_log` | серверная база и `1Cv8.lgd` - `1c-mcp-toolkit` |
-| XDTO и макеты | `xdto_workshop`, `mxl_workshop` | `1c-xdto-*`, `1c-mxl-*` |
+| XDTO и макеты | `xdto_workshop`, `mxl_workshop`; несколько правок одного MXL - `apply_changes`, если операция доступна | `1c-xdto-*`, `1c-mxl-*` |
 
 Признак, который перевешивает остальные: **нужен ли на выходе EDT-проект**. Нужен - маршрут через
 плагин, даже если скил формально делает то же. Нужны просто файлы исходников или бинарник - скил

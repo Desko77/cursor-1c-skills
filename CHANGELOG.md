@@ -1,5 +1,10 @@
 # История версий
 
+## Не выпущено
+
+- `ai-edt-tools` и `mcp-tool-priority` описывают контракты AI-EDT 1.1.0: редактор обычных форм в EDT, предпросмотр заимствования без записи и чтение нескольких методов BSL через `methodBatch`.
+- `ai-edt-tools`: добавлена инструкция для пакетной правки одного макета MXL через `mxl_workshop operation=apply_changes` в AI-EDT 1.2.0.
+
 ## 1.14.1 - 2026-11-18
 
 [Релиз v1.14.1](https://github.com/Desko77/cursor-1c-skills/releases/tag/v1.14.1)
