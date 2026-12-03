@@ -42,7 +42,7 @@ pwsh -NoProfile -File skills/1c-template-add/scripts/add-template.ps1 -ObjectNam
 
 | Пользователь пишет | TemplateType | Расширение | Содержимое |
 |---------------------------------------------|---------------------|------------|-------------------------|
-| HTML | HTMLDocument | `.html` | Пустой HTML-документ |
+| HTML | HTMLDocument | `.xml` и `.html` | Дескриптор `Help` и пустая HTML-страница |
 | Text, текстовый документ, текст | TextDocument | `.txt` | Пустой файл |
 | SpreadsheetDocument, табличный документ, MXL | SpreadsheetDocument | `.xml` | Минимальный spreadsheet |
 | BinaryData, двоичные данные | BinaryData | `.bin` | Пустой файл |
@@ -74,6 +74,8 @@ pwsh -NoProfile -File skills/1c-template-add/scripts/add-template.ps1 -ObjectNam
  └── Ext/
  └── Template.<ext> # Содержимое макета
 ```
+
+Для `HTMLDocument` в `Ext/Template.xml` находится дескриптор `Help` с языком `ru`. Текст макета редактируй в `Ext/Template/ru.html`.
 
 ## Что модифицируется
 
