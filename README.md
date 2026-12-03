@@ -187,7 +187,11 @@ Copy-Item -Path commands\* -Destination .cursor\commands\ -Recurse -Force
 Скил `ai-edt-tools` в этом наборе - каталог его инструментов и типовых сценариев.
 
 Для AI-EDT 1.0.0 скил описывает чтение модулей с учетом несохраненных правок в редакторе,
-справку `ordinary_forms` и продолжение проверки Vanessa по тому же `runKey`.
+справку `ordinary_forms` и продолжение проверки Vanessa по тому же `runKey`. Для AI-EDT 1.1.0 -
+редактор обычных форм в EDT, план заимствования без записи (`extension_workshop operation=preview_borrow`)
+и чтение нескольких методов BSL через `methodBatch`. Для AI-EDT 1.2.0 - единицы `columnWidth`,
+рамки ячеек с параметрами в `format_cells` и пакетная правка одного макета MXL
+(`mxl_workshop operation=apply_changes`).
 
 ## Типовые сценарии
 
