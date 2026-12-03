@@ -10,3 +10,6 @@ tests/skills/.last-report.json
 
 # Local agent instructions - not shipped
 CLAUDE.md
+
+# Локальные анонсы выпусков
+/docs/telegram/
