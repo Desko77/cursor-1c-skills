@@ -99,6 +99,9 @@ jobs:
       - name: Длина типов метаданных в PowerShell и Python
         run: python tests/skills/test-meta-length.py
 
+      - name: Совместимость установщиков Whisper с PyAV
+        run: python tests/skills/test-transcribe-pyav.py
+
       # Линтер набора: frontmatter скилов и правил, разрешение перекрестных ссылок и
       # бюджет постоянно загружаемого контекста. Битая ссылка и разросшееся правило
       # тестами не ловятся вообще - они ничего не роняют, просто перестают работать.
