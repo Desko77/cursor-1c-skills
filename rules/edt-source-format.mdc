@@ -49,6 +49,6 @@ alwaysApply: false
 ## Связанные правила
 
 - `edt-bsl-write-safety.md` - запись BSL через EDT, режимы и откат.
-- `edt-zip-export-pitfalls.md` - отказы при экспорте в базу из EDT.
+- `edt-zip-export-pitfalls.mdc` - отказы при экспорте в базу из EDT.
 - `designer-batch-verdict.md` - как читать результат пакетного запуска платформы.
 - `1c-mdo-integrity.md` - целостность файлов формата EDT.
