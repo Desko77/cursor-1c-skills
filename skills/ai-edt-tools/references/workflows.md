@@ -62,7 +62,7 @@
 ### Анализ незнакомого модуля
 1. `get_module_structure` - получить список методов
 2. `read_method_source` - прочитать нужные методы
-3. `get_method_call_hierarchy` - понять, откуда вызываются
+3. `code_search operation=call_hierarchy` с `direction=incoming` или `outgoing` для известного модуля и метода. Для текстовых кандидатов используйте `method_references`. Остановленный обход не доказывает отсутствие вызовов.
 
 ### Поиск использований объекта метаданных
 1. `find_references` - все ссылки на объект (код, формы, роли, подсистемы)
@@ -74,6 +74,8 @@
 3. `get_check_description` - понять суть ошибки и как исправить
 4. `ask_1c_ai` (1c-naparnik) - обязательная проверка качества после любого изменения BSL, включая код,
    записанный через `write_module_source`, и стабы, созданные операциями `edit_metadata`
+
+После файловой записи `write_module_source` сравнивает BSL до и после (`validationDiffScope: isolatedModuleBsl`). `validationDiffStatus: notChecked` не означает чистый модуль или сбой записи. Для проектных находок вызовите `diagnostics operation=revalidate_objects`, затем `diagnostics operation=get_project_errors`.
 
 ### Сравнение диагностик с базовой линией
 1. До правок вызвать `diagnostics operation=revalidate_objects` для выбранного проекта и объектов.
@@ -106,7 +108,7 @@
 3. `inspect_database_sync` (0.2.56) - когда реорганизация могла бы удалить данные: `pendingDataLoss`
    называет то, что обновление удалило бы, `nextStep` - что делать; решение о потере принимает только
    пользователь
-4. `update_database` - обновить базу
+4. `infobase_admin operation=update_database`: `extensionOnly=true` отклоняется до запуска (`nothingStarted`). Обычный вызов может обновить базу и зависимые расширения (`scopeWarning`).
 5. `debug_launch` - запустить в отладке
 
 Тот же пункт 2 нужен и когда обновление неявное: у `yaxunit_tests` по умолчанию `updateBeforeLaunch=true`,
@@ -127,9 +129,11 @@
 
 ### Рефакторинг метаданных
 1. `find_references` - проверить все ссылки перед изменением
-2. `rename_metadata_object` с `preview=true` - просмотр каскадных изменений
-3. `rename_metadata_object` с `confirm=true` - выполнить переименование
+2. `rename_metadata_object dryRun=true`: проверьте план изменения.
+3. После согласования передайте `confirm=true` без `dryRun`. `rename_metadata_object` и `delete_metadata_object` принимают `Type.Name.ChildType.ChildName`, например `Document.Order.Form.OrderForm`. Вложенный адрес не меняет владельца. При переименовании `disableIndices` отключает все места с выбранным номером из плана; номера плана и записи совпадают. Текстовые упоминания без номера не меняются. `exactSearch != searched` означает неполный поиск. `unresolvedReferences` заменяет `problems` в плане и есть в отчете; `maxResults` ограничивает только показ мест изменений. Неполный адрес отклоняется.
 4. `revalidate_objects` - проверить результат
+
+`extension_workshop operation=preview_cleanup` строит план (`projectName`, необязательный `baseProjectName`). `apply_cleanup` требует `expectedPlanDigest` из `planDigest` и создает `pointId` до удаления. При `partial` читайте `deleted`, `failed`, `remaining`. При `outcomeUnknown` подтвердите завершение до любого повтора или отката. Журнал и новый план этого не доказывают. Откат файлов по явному `pointId`. Нет точного дайджеста - нет удаления.
 
 ### Модификация метаданных через EDT
 1. `add_metadata_attribute` - добавить реквизит (вместо ручного редактирования XML)
@@ -226,6 +230,8 @@
 `project_admin operation=answer_dialog` отвечает на него из второго вызова.
 
 ### Создание метаданных через edit_metadata
+
+При создании пустой `synonym` строится из имени на языке конфигурации: разделяет CamelCase, сохраняет аббревиатуры, удаляет начальный `namePrefix` только при непустом остатке. Имя не меняется. Явная строка или карта языков имеет приоритет. Пропуск не перезаписывает непустой синоним. Сверяйте `synonymApplied` и `synonymSource`. Исключения описаны в контракте фасадов v1.5.0.
 
 > Набор операций `edit_metadata` меняется чаще остального каталога. Авторитетный перечень - `operation=help`
 > (и `topic=availability` для текущего runtime); ниже - проверенные практикой приемы и порядок, а не полный

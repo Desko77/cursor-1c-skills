@@ -97,8 +97,7 @@ MCP `resources/read` с `uri=aiedt://guidance`. Он отражает досту
 локальные правки), `export_database_snapshot` / `restore_database_snapshot` - вся база одним `.dt`.
 Доводы - `references/facades-workspace-and-git.md`, `references/facades-infobase-health-and-reference.md`.
 
-**Напарник 1.0.7, 1.0.8 и 1.1.0** (1.1.0 - с 1.3.1): мост `naparnik` принимает все три версии;
-`operation=status` отвечает `supportedVersion: "1.0.7, 1.0.8, 1.1.0"`.
+**Напарник:** `naparnik operation=status` сообщает `supportedVersion: "1.0.7, 1.0.8, 1.1.0, 1.1.1"`.
 
 Состав операций каждого фасада - файлы `references/facades-*.md`, здесь только маршрут: перечни операций намеренно
 не дублируются, иначе два списка расходятся.
@@ -153,9 +152,7 @@ MCP `resources/read` с `uri=aiedt://guidance`. Он отражает досту
 Инструмент не нашелся в каталоге - не считать, что его нет, и не уходить в ручной обход. Порядок поиска:
 `tools/list` текущей сессии (там актуальный набор с учетом пресета) -> `operation=help` у профильного фасада
 (каталог операций) -> `edit_metadata operation=help topic=availability` (что доступно на этом runtime).
-`self_status` для этого НЕ годится: он показывает состояние сервера, служб EDT и очереди, а не каталог
-инструментов. Каталог устарел - пересобрать снимок из docs проекта, а не дописывать по памяти: именно так в
-скил попадали инструменты из старых версий.
+`self_status` не описывает каталог. Полные контракты `facades` и `expected-behavior`: [справочники AI-EDT v1.5.0](https://github.com/Desko77/ai-edt/tree/v1.5.0/skills/ai-edt/references).
 
 ## Критические запреты и проверки
 
@@ -182,6 +179,7 @@ MCP `resources/read` с `uri=aiedt://guidance`. Он отражает досту
 
 - `ai_context` с `target=<FQN>` и `depth=standard` - один вызов вместо metadata + modules + structure.
  Замер размеров ответов и предел `maxMethods` - `references/code-and-model.md`, раздел `ai_context`.
+ Для вложенного `fqn` вызывайте `get_metadata_details` с полным адресом, а не `ai_context` или `insights operation=object_summary`.
 - `get_module_structure` -> `read_method_source` вместо чтения модуля целиком: работает и на модулях 25k+
  строк, отдает точные границы методов дешево по токенам. В AI-EDT 1.1 для чтения нескольких методов из одного снимка используйте `methodBatch`: JSON-массив из от 1 до 25 имен вместо `methodName`.
 - Крупные карты (`list_modules`, каталог FQN, структура большого модуля) кэшировать один раз в

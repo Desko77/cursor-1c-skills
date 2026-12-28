@@ -58,6 +58,8 @@
 
 ## Создание и оформление
 
+При пустом `synonym` текст строится из имени без начального `namePrefix`, если остается имя. Слова CamelCase разделяются, аббревиатуры сохраняются. Результат: `model.synonym`, `synonymSource` и `title` по умолчанию. Язык задает `language` (по умолчанию язык конфигурации, иначе `ru`).
+
 `create_form` принимает `purpose=ItemForm|ListForm|ChoiceForm|FolderForm|RecordForm|RecordSetForm|None`.
 По умолчанию объект получает `ItemForm`, регистр - `ListForm`. `setAsDefault=true` назначает
 форму основной. `width` - 500..1000 (по умолчанию 500, при двух колонках 820), `height` - 350..700 (по умолчанию по содержимому, не меньше 350); `columns=1|2|auto` (по умолчанию auto: 2, если форма выводит шапку и в ней больше 12 реквизитов, иначе 1), `tabularSections` - `pages|below` (по умолчанию pages при двух и более табличных частях, иначе below); `withFields`, `withTables`, `withCommands` задают состав.
